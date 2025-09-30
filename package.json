@@ -1,0 +1,31 @@
+{
+  "name": "test",
+  "version": "0.0.4",
+  "description": "This project can be used as a starting point for developing your SubQuery project. It indexes all transfers on Paseo network",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "subql codegen && subql build",
+    "codegen": "subql codegen",
+    "start:docker": "docker compose pull && docker compose up --remove-orphans",
+    "dev": "npm run build && docker compose pull && docker compose up --remove-orphans",
+    "prepack": "rm -rf dist && npm run build",
+    "test": "subql build && subql-node test"
+  },
+  "homepage": "https://github.com/subquery/paseo-subql-starter",
+  "repository": "github:subquery/paseo-subql-starter",
+  "files": [
+    "dist",
+    "schema.graphql",
+    "project.yaml"
+  ],
+  "author": "bader",
+  "license": "MIT",
+  "devDependencies": {
+    "@subql/cli": "latest",
+    "@subql/node": "latest",
+    "@subql/testing": "latest",
+    "@subql/types": "latest",
+    "dotenv": "latest",
+    "typescript": "latest"
+  }
+}
